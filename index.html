@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewCoach PK — Practice Interview Q&amp;A</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#5b6b82;--brand:#14532d;--brand2:#16a34a;--accent:#f59e0b;--line:#e2e8f0;--good:#dcfce7;--bad:#fee2e2;--warn:#fef3c7;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#052e16,#14532d 55%,#166534);color:#fff;padding:26px 18px 22px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:-.02em}
+.tag{opacity:.92;margin:6px 0 0;max-width:720px}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:16px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px}
+main{padding:20px 0 44px}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.05)}
+.cat{display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.q{font-size:clamp(20px,3.4vw,27px);line-height:1.35;margin:12px 0 8px}
+.hint{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin:12px 0}
+textarea{width:100%;min-height:170px;padding:14px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;resize:vertical;background:#fbfdff}
+textarea:focus{outline:3px solid #bbf7d0;border-color:var(--brand2)}
+.btn{appearance:none;border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:#e2e8f0;color:var(--ink)}
+.btn:hover{filter:brightness(.97)} .btn.primary{background:var(--brand2);color:#fff}.btn.dark{background:var(--brand);color:#fff}
+.btn.warn{background:var(--accent);color:#111}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.meta{color:var(--muted);font-size:14px}
+.score{font-size:44px;font-weight:800;line-height:1}
+.bar{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:10px 0}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);width:0;transition:width .4s}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;margin:3px;font-size:13px;font-weight:600}
+.chip.hit{background:var(--good);color:#14532d}.chip.miss{background:var(--bad);color:#7f1d1d}
+.feedback{margin-top:16px;display:none}.feedback.show{display:block}
+.feedback h3{margin:18px 0 6px;font-size:17px}.feedback ul{margin:6px 0;padding-left:20px}
+[dir=rtl] ul{padding-left:0;padding-right:20px}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border:0}
+select,input[type=text]{padding:10px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+label{font-weight:650}
+.notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;margin-top:12px}
+footer{color:var(--muted);text-align:center;padding:24px;font-size:14px}
+.urdu{font-family:"Noto Nastaliq Urdu",system-ui,sans-serif;line-height:2}
+.small{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🎯 InterviewCoach PK</h1>
+    <p class="tag" id="tagline">Practice real interview questions for AI / CS fresh graduates — type or speak, get instant feedback on length, keywords, confidence and structure.</p>
+    <div class="topbar">
+      <span class="pill" id="pillCount">18 questions • HR + Technical</span>
+      <div class="row" style="margin:0">
+        <button class="btn" id="langBtn" type="button">اردو میں دیکھیں</button>
+        <label style="color:#fff"><input type="checkbox" id="timerToggle" checked> <span id="timerLabel">Timer</span></label>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card" aria-label="Practice">
+      <div class="row" style="margin:0;justify-content:space-between">
+        <span class="cat" id="qCat">HR</span>
+        <span class="meta"><span id="qPos">Question 1 / 18</span> • ⏱ <span id="timer">00:00</span></span>
+      </div>
+      <h2 class="q" id="qText"></h2>
+
+      <button class="btn" id="hintBtn" type="button">Show Urdu hint / اردو اشارہ</button>
+      <div class="hint urdu" id="hintBox" dir="rtl" lang="ur" hidden></div>
+
+      <p><label for="answer" id="answerLabel">Your answer</label>
+      <span class="meta" id="wordCount">0 words</span></p>
+      <textarea id="answer" placeholder="Type your answer here… Aim for 80–180 words: situation, what you did, result."></textarea>
+
+      <div class="row">
+        <button class="btn warn" id="voiceBtn" type="button">🎤 Speak answer</button>
+        <button class="btn primary" id="checkBtn" type="button">Check my answer ✓</button>
+        <button class="btn" id="clearBtn" type="button">Clear</button>
+      </div>
+      <div class="notice small" id="voiceMsg" hidden></div>
+
+      <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px">
+        <button class="btn dark" id="prevBtn" type="button">← Previous</button>
+        <select id="jump" aria-label="Jump to question"></select>
+        <button class="btn dark" id="nextBtn" type="button">Next →</button>
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </section>
+
+    <aside class="card" aria-label="Progress">
+      <h2 style="margin-top:0" id="progressTitle">Your progress</h2>
+      <div class="stat"><span id="stAnsweredL">Questions answered</span><strong id="stAnswered">0 / 18</strong></div>
+      <div class="stat"><span id="stAvgL">Average score</span><strong id="stAvg">—</strong></div>
+      <div class="stat"><span id="stBestL">Best score</span><strong id="stBest">—</strong></div>
+      <div class="bar"><i id="progBar"></i></div>
+      <p class="meta small" id="progressHint">Answer a question and press “Check my answer”. Scores are practice guidance, not a hiring decision.</p>
+      <hr style="border:0;border-top:1px solid var(--line)">
+      <h3 id="howTitle">How scoring works</h3>
+      <ul class="small" style="padding-left:18px">
+        <li id="how1">Length: 80–180 words is the sweet spot.</li>
+        <li id="how2">Keywords: concepts a strong answer usually mentions.</li>
+        <li id="how3">Confidence: fewer fillers (um, uh, matlab…) and less hedging.</li>
+        <li id="how4">Structure: examples, numbers and a clear ending help.</li>
+      </ul>
+      <button class="btn" id="resetBtn" type="button">Reset progress</button>
+    </aside>
+  </div>
+</main>
+<footer>InterviewCoach PK — practice daily, answer with examples, keep it honest.</footer>
+
+<script>
+"use strict";
+const QUESTIONS=[
+{cat:"HR / Common",q:"Tell me about yourself.",ur:"اپنے بارے میں مختصر بتائیں: تعلیم، مہارت، ایک پراجیکٹ، اور یہ نوکری کیوں؟",kw:["degree","project","skills","experience","learn","team"],tip:"Use Present → Past → Future: who you are now, one proof point, why this role.",outline:["1 line: degree + focus area","1 project / internship with a result","2–3 relevant skills","Why this company / role fits"]},
+{cat:"HR / Common",q:"Why do you want this job?",ur:"یہ نوکری کیوں چاہتے ہیں؟ کمپنی اور اپنے مقصد کو جوڑیں۔",kw:["company","learn","growth","skills","contribute","team"],tip:"Name something specific about the role, not only salary or 'any job'.",outline:["What attracts you in the role","Skill you bring","What you want to learn","How you will contribute"]},
+{cat:"HR / Common",q:"What are your strengths and weaknesses?",ur:"ایک طاقت مثال کے ساتھ، ایک کمزوری اور اسے بہتر کرنے کا قدم بتائیں۔",kw:["example","improve","learn","practice","feedback","result"],tip:"Weakness + action you are taking sounds honest and mature.",outline:["Strength + short example","Weakness (real, not fatal)","Step you are taking","Progress so far"]},
+{cat:"HR / Common",q:"Tell me about a difficult problem you solved.",ur:"مشکل مسئلہ، آپ نے کیا کیا، اور نتیجہ کیا نکلا — STAR طریقہ استعمال کریں۔",kw:["problem","steps","debug","solution","result","learned"],tip:"STAR: Situation, Task, Action, Result.",outline:["Situation in 1–2 lines","Your specific actions","Tools / method used","Measurable result + lesson"]},
+{cat:"HR / Common",q:"Where do you see yourself in 3 years?",ur:"تین سال میں آپ کہاں ہونا چاہتے ہیں؟ حقیقی اور اسی فیلڈ سے جڑا جواب دیں۔",kw:["skills","responsibility","grow","expert","team","learn"],tip:"Show direction inside this field, not leaving immediately.",outline:["Skills you will deepen","Responsibility you aim for","How this job is step one"]},
+{cat:"HR / Common",q:"How do you handle pressure and deadlines?",ur:"دباؤ اور ڈیڈ لائن میں کام کیسے کرتے ہیں؟ مثال دیں۔",kw:["prioritize","plan","deadline","communicate","focus","deliver"],tip:"Mention prioritising and early communication, not only 'I work hard'.",outline:["How you plan / prioritise","Example under deadline","When you ask for help","Outcome"]},
+{cat:"HR / Common",q:"Why should we hire you as a fresh graduate?",ur:"تازہ گریجویٹ ہونے کے باوجود آپ کو کیوں رکھیں؟ ثبوت دیں۔",kw:["project","skills","fast learner","hard work","portfolio","contribute"],tip:"Replace claims with proof: projects, GitHub, internship, certificates.",outline:["Relevant skills","Proof: project / portfolio","Learning speed example","Value in first 90 days"]},
+{cat:"Technical — AI / CS",q:"Explain machine learning in simple words.",ur:"مشین لرننگ سادہ الفاظ میں سمجھائیں: ڈیٹا، پیٹرن، پیش گوئی۔",kw:["data","pattern","train","model","predict","example"],tip:"Define, give one everyday example, then one limitation.",outline:["Simple definition","Training data → model","Example (spam filter / recommendation)","Limitation: data quality"]},
+{cat:"Technical — AI / CS",q:"What is the difference between supervised and unsupervised learning?",ur:"Supervised اور unsupervised میں فرق مثال کے ساتھ بتائیں۔",kw:["labelled","unlabelled","classification","clustering","supervised","unsupervised"],tip:"One example each makes the difference unforgettable.",outline:["Supervised = labelled data","Example: spam / price prediction","Unsupervised = no labels","Example: customer clustering"]},
+{cat:"Technical — AI / CS",q:"What is overfitting and how do you reduce it?",ur:"Overfitting کیا ہے اور اسے کم کیسے کرتے ہیں؟",kw:["training","test","generalize","regularization","cross-validation","more data"],tip:"Say: great on training, poor on new data — then 3 fixes.",outline:["Definition with train vs test","Cause: memorising noise","Fixes: more data, regularization, cross-validation","How you detect it"]},
+{cat:"Technical — AI / CS",q:"How would you evaluate a classification model?",ur:"Classification ماڈل کو کیسے جانچیں گے؟ صرف accuracy کافی نہیں۔",kw:["accuracy","precision","recall","f1","confusion matrix","test"],tip:"Mention precision/recall trade-off with an example like disease detection.",outline:["Hold-out test set","Accuracy + confusion matrix","Precision, recall, F1","Choose metric by cost of errors"]},
+{cat:"Technical — AI / CS",q:"What is a neural network?",ur:"نیورل نیٹ ورک کیا ہے؟ Layers، weights اور training کا ذکر کریں۔",kw:["layers","neurons","weights","training","activation","data"],tip:"Input → hidden layers → output, weights learn from errors.",outline:["Neurons and layers","Weights + activation","Training adjusts weights","Example use"]},
+{cat:"Technical — AI / CS",q:"Explain APIs and how you have used one.",ur:"API کیا ہے؟ آپ نے کون سی API استعمال کی اور کیسے؟",kw:["request","response","json","endpoint","integrate","example"],tip:"Request/response + JSON + your own small example.",outline:["Simple definition","Request → response, JSON","API you used","Error handling"]},
+{cat:"Technical — AI / CS",q:"What is Git and why do teams use it?",ur:"Git کیا ہے اور ٹیمیں اسے کیوں استعمال کرتی ہیں؟",kw:["version control","commit","branch","merge","github","collaborate"],tip:"Commits, branches and collaboration are the three key ideas.",outline:["Version control purpose","Commit / branch / merge","GitHub collaboration","Your own usage"]},
+{cat:"Technical — AI / CS",q:"Difference between SQL and NoSQL databases?",ur:"SQL اور NoSQL میں فرق اور ہر ایک کب استعمال کریں؟",kw:["tables","schema","flexible","documents","scale","relationships"],tip:"Structured tables vs flexible documents, with one use case each.",outline:["SQL: tables, schema, relations","NoSQL: documents, flexible","When to choose each","Example"]},
+{cat:"Technical — AI / CS",q:"How do you clean messy data before training a model?",ur:"خراب ڈیٹا صاف کیسے کرتے ہیں؟ Missing values اور duplicates کا ذکر کریں۔",kw:["missing","duplicates","outliers","normalize","format","validate"],tip:"List steps in order: inspect → fix → validate.",outline:["Inspect size, types, missing","Remove duplicates / outliers","Fix formats, normalize","Validate before training"]},
+{cat:"Technical — AI / CS",q:"What is data annotation and why does quality matter?",ur:"Data annotation کیا ہے اور معیار کیوں اہم ہے؟",kw:["label","quality","guidelines","accuracy","consistency","model"],tip:"Bad labels teach the model wrong patterns — garbage in, garbage out.",outline:["Labelling data for training","Guidelines + consistency","Quality checks","Effect on model accuracy"]},
+{cat:"HR / Common",q:"Do you have any questions for us?",ur:"آخر میں انٹرویو لینے والے سے سوچا سمجھا سوال پوچھیں۔",kw:["team","growth","training","success","project","next steps"],tip:"Ask about the team, training and what success looks like in 6 months.",outline:["Question about the team / project","Training and growth","What success looks like","Next steps in process"]}
+];
+
+const I18N={
+en:{tag:"Practice real interview questions for AI / CS fresh graduates — type or speak, get instant feedback on length, keywords, confidence and structure.",lang:"اردو میں دیکھیں",timer:"Timer",answer:"Your answer",speak:"🎤 Speak answer",check:"Check my answer ✓",clear:"Clear",prev:"← Previous",next:"Next →",progress:"Your progress",answered:"Questions answered",avg:"Average score",best:"Best score",ph:"Type your answer here… Aim for 80–180 words: situation, what you did, result."},
+ur:{tag:"AI / CS کے تازہ گریجویٹس کے لیے انٹرویو کی مشق — لکھیں یا بولیں، اور لمبائی، اہم الفاظ، اعتماد اور ساخت پر فوری رائے پائیں۔",lang:"View in English",timer:"ٹائمر",answer:"آپ کا جواب",speak:"🎤 بول کر جواب دیں",check:"میرا جواب چیک کریں ✓",clear:"صاف کریں",prev:"→ پچھلا",next:"اگلا ←",progress:"آپ کی پیش رفت",answered:"جواب دیے گئے سوالات",avg:"اوسط اسکور",best:"بہترین اسکور",ph:"اپنا جواب یہاں لکھیں… 80 سے 180 الفاظ مناسب ہیں۔"}
+};
+let lang="en", idx=0, seconds=0, timerId=null;
+const scores={}; const answers={};
+const $=id=>document.getElementById(id);
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function startTimer(){stopTimer();seconds=0;$("timer").textContent=fmt(0);
+ if(!$("timerToggle").checked)return;
+ timerId=setInterval(()=>{seconds++;$("timer").textContent=fmt(seconds)},1000);}
+function stopTimer(){if(timerId)clearInterval(timerId);timerId=null;}
+
+function render(){
+ const q=QUESTIONS[idx];
+ $("qCat").textContent=q.cat;
+ $("qPos").textContent=(lang==="ur"?"سوال ":"Question ")+(idx+1)+" / "+QUESTIONS.length;
+ $("qText").textContent=q.q;
+ $("hintBox").textContent=q.ur; $("hintBox").hidden=true;
+ $("answer").value=answers[idx]||"";
+ updateWords(); $("feedback").className="feedback"; $("feedback").innerHTML="";
+ $("jump").value=String(idx);
+ $("prevBtn").disabled=idx===0; $("nextBtn").disabled=idx===QUESTIONS.length-1;
+ startTimer(); renderProgress();
+}
+function updateWords(){
+ const n=($("answer").value.trim().match(/\S+/g)||[]).length;
+ $("wordCount").textContent="• "+n+(lang==="ur"?" الفاظ":" words");
+}
+function renderProgress(){
+ const vals=Object.values(scores);
+ $("stAnswered").textContent=vals.length+" / "+QUESTIONS.length;
+ $("stAvg").textContent=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)+" / 100":"—";
+ $("stBest").textContent=vals.length?Math.max.apply(null,vals)+" / 100":"—";
+ $("progBar").style.width=(vals.length/QUESTIONS.length*100)+"%";
+}
+function analyse(){
+ const q=QUESTIONS[idx], text=$("answer").value.trim();
+ answers[idx]=text;
+ if(!text){showVoice(lang==="ur"?"پہلے جواب لکھیں یا بولیں۔":"Write or speak an answer first.");return;}
+ const words=text.toLowerCase().match(/[a-z0-9\u0600-\u06FF'-]+/g)||[];
+ const n=words.length;
+ let lengthLabel,lengthScore;
+ if(n<40){lengthLabel=lang==="ur"?"بہت مختصر — مثال اور تفصیل شامل کریں۔":"Too short — add an example and detail.";lengthScore=35;}
+ else if(n<80){lengthLabel=lang==="ur"?"کچھ مختصر — ایک مثال سے بہتر ہوگا۔":"A bit short — one concrete example will strengthen it.";lengthScore=70;}
+ else if(n<=180){lengthLabel=lang==="ur"?"لمبائی بہترین ہے۔":"Good length.";lengthScore=100;}
+ else if(n<=260){lengthLabel=lang==="ur"?"کچھ لمبا — اہم باتیں پہلے رکھیں۔":"A bit long — put key points first.";lengthScore=75;}
+ else{lengthLabel=lang==="ur"?"بہت لمبا — مختصر اور واضح کریں۔":"Too long — shorten and focus.";lengthScore=45;}
+
+ const lower=" "+text.toLowerCase()+" ";
+ const hit=q.kw.filter(k=>lower.includes(k.toLowerCase()));
+ const miss=q.kw.filter(k=>!lower.includes(k.toLowerCase()));
+ const kwScore=Math.round(hit.length/q.kw.length*100);
+
+ const fillers=["um","uh","er","matlab","you know","like","actually","basically","woh","acha"];
+ let fillerCount=0; const fillerFound=[];
+ fillers.forEach(f=>{const c=(lower.match(new RegExp("\\b"+f.replace(/ /g,"\\s+")+"\\b","g"))||[]).length;
+   if(c){fillerCount+=c;fillerFound.push(f+" ×"+c);}});
+ const hedges=["maybe","i think","probably","i guess","shayad","perhaps","sort of"];
+ let hedgeCount=0; hedges.forEach(h=>{hedgeCount+=(lower.match(new RegExp(h.replace(/ /g,"\\s+"),"g"))||[]).length;});
+ const confScore=Math.max(20,100-fillerCount*8-hedgeCount*6);
+
+ const hasExample=/example|for instance|project|internship|misal|مثال/i.test(text);
+ const hasNumber=/\d/.test(text);
+ const structScore=(hasExample?55:20)+(hasNumber?25:0)+(n>=60?20:10);
+ const total=Math.round(lengthScore*.25+kwScore*.40+confScore*.20+structScore*.15);
+ scores[idx]=total; stopTimer();
+
+ const t=lang==="ur"
+  ?{score:"اسکور",len:"لمبائی",kw:"اہم الفاظ",hit:"موجود",miss:"رہ گئے",conf:"اعتماد",struct:"ساخت کی تجویز",outline:"مضبوط جواب کا خاکہ (لفظ بہ لفظ نہیں)",words:"الفاظ",time:"وقت"}
+  :{score:"Score",len:"Length",kw:"Keyword coverage",hit:"Covered",miss:"Missed — try to include",conf:"Confidence markers",struct:"Structure tip",outline:"Strong-answer outline (not a script to memorise)",words:"words",time:"time"};
+ const confText=(fillerCount===0&&hedgeCount===0)
+   ?(lang==="ur"?"بہترین — کوئی filler لفظ نہیں ملا۔":"Excellent — no filler or hedging markers found.")
+   :(lang==="ur"?"Filler الفاظ: ":"Fillers: ")+(fillerFound.join(", ")||"—")+" • "+(lang==="ur"?"ہچکچاہٹ والے الفاظ":"hedging phrases")+": "+hedgeCount;
+ const structExtra=(hasExample?" ✓ example":" ✗ add a concrete example")+(hasNumber?" ✓ numbers/result":" ✗ add a number or result where honest");
+
+ $("feedback").innerHTML=
+  '<div class="score">'+total+'<span style="font-size:18px;color:var(--muted)"> / 100 '+t.score+'</span></div>'+
+  '<div class="bar"><i style="width:'+total+'%"></i></div>'+
+  '<p class="meta">'+n+' '+t.words+' • '+t.time+' '+fmt(seconds)+'</p>'+
+  '<h3>📏 '+t.len+'</h3><p>'+lengthLabel+'</p>'+
+  '<h3>🔑 '+t.kw+' ('+hit.length+'/'+q.kw.length+')</h3>'+
+  '<p><strong>'+t.hit+':</strong> '+(hit.map(k=>'<span class="chip hit">'+k+'</span>').join("")||"—")+'</p>'+
+  '<p><strong>'+t.miss+':</strong> '+(miss.map(k=>'<span class="chip miss">'+k+'</span>').join("")||"—")+'</p>'+
+  '<h3>💪 '+t.conf+'</h3><p>'+confText+'</p>'+
+  '<h3>🧱 '+t.struct+'</h3><p>'+q.tip+'</p><p class="meta">'+structExtra+'</p>'+
+  '<h3>📋 '+t.outline+'</h3><ul>'+q.outline.map(o=>"<li>"+o+"</li>").join("")+"</ul>";
+ $("feedback").className="feedback show";
+ renderProgress();
+}
+function showVoice(msg){const b=$("voiceMsg");b.hidden=false;b.textContent=msg;}
+
+function speak(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){showVoice(lang==="ur"
+   ?"اس براؤزر میں آواز سے لکھنا دستیاب نہیں۔ Chrome آزمائیں، یا جواب ٹائپ کریں — مشق اسی طرح جاری رہے گی۔"
+   :"Voice typing is not available in this browser. Try Chrome, or type your answer — practice works either way.");return;}
+ const rec=new SR();
+ rec.lang=lang==="ur"?"ur-PK":"en-PK"; rec.interimResults=true; rec.continuous=false;
+ showVoice(lang==="ur"?"سن رہا ہوں… بولیں۔":"Listening… speak now.");
+ rec.onresult=e=>{let s="";for(const r of e.results)s+=r[0].transcript;
+   $("answer").value=s;updateWords();};
+ rec.onerror=e=>showVoice((lang==="ur"?"آواز نہیں مل سکی":"Voice input failed")+": "+e.error+". "+(lang==="ur"?"ٹائپ کر کے جواب دیں۔":"Please type instead."));
+ rec.onend=()=>{if($("answer").value)showVoice(lang==="ur"?"آواز لکھ لی گئی — چیک کرنے سے پہلے دیکھ لیں۔":"Voice captured — review it before checking.");};
+ try{rec.start();}catch(err){showVoice("Voice could not start: "+err.message);}
+}
+
+function applyLang(){
+ const d=I18N[lang];
+ document.documentElement.lang=lang==="ur"?"ur":"en";
+ document.body.dir=lang==="ur"?"rtl":"ltr";
+ $("tagline").textContent=d.tag; $("langBtn").textContent=d.lang;
+ $("timerLabel").textContent=d.timer; $("answerLabel").textContent=d.answer;
+ $("speakBtn")&&0; $("voiceBtn").textContent=d.speak; $("checkBtn").textContent=d.check;
+ $("clearBtn").textContent=d.clear; $("prevBtn").textContent=d.prev; $("nextBtn").textContent=d.next;
+ $("progressTitle").textContent=d.progress; $("stAnsweredL").textContent=d.answered;
+ $("stAvgL").textContent=d.avg; $("stBestL").textContent=d.best; $("answer").placeholder=d.ph;
+ render();
+}
+
+QUESTIONS.forEach((q,i)=>{const o=document.createElement("option");o.value=String(i);
+ o.textContent=(i+1)+". "+q.q.slice(0,42)+(q.q.length>42?"…":"");$("jump").appendChild(o);});
+$("pillCount").textContent=QUESTIONS.length+" questions • HR + Technical";
+$("answer").addEventListener("input",()=>{answers[idx]=$("answer").value;updateWords();});
+$("checkBtn").addEventListener("click",analyse);
+$("voiceBtn").addEventListener("click",speak);
+$("clearBtn").addEventListener("click",()=>{$("answer").value="";answers[idx]="";updateWords();$("answer").focus();});
+$("hintBtn").addEventListener("click",()=>{$("hintBox").hidden=!$("hintBox").hidden;});
+$("prevBtn").addEventListener("click",()=>{if(idx>0){idx--;render();}});
+$("nextBtn").addEventListener("click",()=>{if(idx<QUESTIONS.length-1){idx++;render();}});
+$("jump").addEventListener("change",e=>{idx=Number(e.target.value);render();});
+$("timerToggle").addEventListener("change",startTimer);
+$("langBtn").addEventListener("click",()=>{lang=lang==="en"?"ur":"en";applyLang();});
+$("resetBtn").addEventListener("click",()=>{Object.keys(scores).forEach(k=>delete scores[k]);
+ Object.keys(answers).forEach(k=>delete answers[k]);render();});
+render();
+</script>
+</body>
+</html>
